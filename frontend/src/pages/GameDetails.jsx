@@ -41,6 +41,11 @@ export default function GameDetails() {
   if (!gameData) return null;
 
   const { info, cheapestPriceEver, deals } = gameData;
+  const formattedLowestPriceDate = cheapestPriceEver?.date
+    ? new Date(cheapestPriceEver.date * 1000).toLocaleDateString('pt-BR', {
+      timeZone: 'UTC',
+    })
+    : null;
 
   return (
     <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
@@ -56,6 +61,11 @@ export default function GameDetails() {
           <p style={{ margin: 0, fontSize: '1.1rem' }}>
             Menor preço histórico registrado:{' '}
             <strong style={{ color: '#2e7d32' }}>${cheapestPriceEver.price}</strong>
+            {formattedLowestPriceDate && (
+              <span style={{ color: '#666', fontSize: '0.95rem' }}>
+                {' '}em {formattedLowestPriceDate}
+              </span>
+            )}
           </p>
         </div>
       </div>

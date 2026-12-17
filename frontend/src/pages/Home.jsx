@@ -58,6 +58,10 @@ export default function Home() {
         normalPrice: game.cheapest,
         savings: 0,
         storeID: null,
+        metacriticScore: null,
+        steamRatingText: null,
+        steamRatingPercent: null,
+        steamRatingCount: null,
       }));
       setDeals(formattedResults);
     } catch (err) {
