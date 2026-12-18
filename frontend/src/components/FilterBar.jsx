@@ -7,20 +7,13 @@ export default function FilterBar({ filters, stores, onFilterChange, onReset }) 
   };
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '12px',
-        alignItems: 'center',
-        padding: '12px',
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        marginBottom: '20px',
-      }}
-    >
-      {/* Filtro por Loja */}
-      <select name="storeID" value={filters.storeID} onChange={handleChange} style={{ padding: '8px' }}>
+    <div className="filter-bar">
+      <select
+        name="storeID"
+        className="filter-bar__select"
+        value={filters.storeID}
+        onChange={handleChange}
+      >
         <option value="">Todas as lojas</option>
         {stores.map((store) => (
           <option key={store.storeID} value={store.storeID}>
@@ -29,17 +22,25 @@ export default function FilterBar({ filters, stores, onFilterChange, onReset }) 
         ))}
       </select>
 
-      {/* Filtro por Preço Máximo */}
-      <select name="upperPrice" value={filters.upperPrice} onChange={handleChange} style={{ padding: '8px' }}>
-        <option value="">Qualquer preço</option>
-        <option value="5">Até $5</option>
-        <option value="15">Até $15</option>
-        <option value="30">Até $30</option>
-        <option value="50">Até $50</option>
+      <select
+        name="upperPrice"
+        className="filter-bar__select"
+        value={filters.upperPrice}
+        onChange={handleChange}
+      >
+        <option value="">Qualquer preço (US$)</option>
+        <option value="5">Até US$ 5</option>
+        <option value="15">Até US$ 15</option>
+        <option value="30">Até US$ 30</option>
+        <option value="50">Até US$ 50</option>
       </select>
 
-      {/* Ordenação */}
-      <select name="sortBy" value={filters.sortBy} onChange={handleChange} style={{ padding: '8px' }}>
+      <select
+        name="sortBy"
+        className="filter-bar__select"
+        value={filters.sortBy}
+        onChange={handleChange}
+      >
         <option value="Deal Rating">Melhor Avaliação (Deal Rating)</option>
         <option value="Price">Menor Preço</option>
         <option value="Savings">Maior Desconto (%)</option>
@@ -47,8 +48,7 @@ export default function FilterBar({ filters, stores, onFilterChange, onReset }) 
         <option value="Title">Ordem Alfabética</option>
       </select>
 
-      {/* Apenas Jogos AAA */}
-      <label style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+      <label className="filter-bar__check">
         <input
           type="checkbox"
           name="AAA"
@@ -58,7 +58,11 @@ export default function FilterBar({ filters, stores, onFilterChange, onReset }) 
         Apenas jogos AAA
       </label>
 
-      <button type="button" onClick={onReset} style={{ padding: '8px 12px', marginLeft: 'auto' }}>
+      <button
+        type="button"
+        className="btn btn--secondary btn--sm filter-bar__reset"
+        onClick={onReset}
+      >
         Limpar Filtros
       </button>
     </div>

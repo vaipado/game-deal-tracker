@@ -11,15 +11,17 @@ export default function SearchBar({ onSearch }) {
   };
 
   return (
-    <form onSubmit={handleSearch} style={{ marginBottom: '20px' }}>
-      <input 
-        type="text" 
-        placeholder="Buscar jogo..." 
+    <form onSubmit={handleSearch} className="search-bar">
+      <input
+        type="text"
+        className="search-bar__input"
+        placeholder="Buscar jogo pelo título..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        style={{ padding: '8px', width: '300px', marginRight: '10px' }}
       />
-      <button type="submit" style={{ padding: '8px 15px' }}>Pesquisar</button>
+      <button type="submit" className="btn btn--primary">
+        Pesquisar
+      </button>
     </form>
   );
 }

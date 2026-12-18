@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../services/api';
 import { useStores } from '../hooks/useStores';
 import GameCard from '../components/GameCard';
+import GameCardSkeleton from '../components/GameCardSkeleton';
 import SearchBar from '../components/SearchBar';
 import FilterBar from '../components/FilterBar';
 
@@ -27,7 +28,6 @@ export default function Home() {
     const fetchDeals = async () => {
       setLoading(true);
       try {
-        // Remove chaves vazias antes de enviar para não poluir a query string
         const cleanParams = Object.fromEntries(
           Object.entries(filters).filter(([, value]) => value !== '')
         );
@@ -91,8 +91,7 @@ export default function Home() {
   };
 
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Game Deal Tracker</h1>
+    <section>
       <SearchBar onSearch={handleSearch} />
 
       <FilterBar
@@ -103,23 +102,33 @@ export default function Home() {
       />
 
       {searchTitle && (
-        <div style={{ marginBottom: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="search-banner">
           <span>
-            Exibindo resultados para: <strong>"{searchTitle}"</strong>
+            Exibindo resultados para: <strong>“{searchTitle}”</strong>
           </span>
-          <button type="button" onClick={handleResetFilters} style={{ padding: '4px 10px' }}>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={handleResetFilters}
+          >
             Voltar para ofertas em destaque
           </button>
         </div>
       )}
 
       {loading ? (
-        <p>Carregando...</p>
+        <div className="deals-grid">
+          {Array.from({ length: 12 }).map((_, index) => (
+            <GameCardSkeleton key={index} />
+          ))}
+        </div>
       ) : deals.length === 0 ? (
-        <p>Nenhuma oferta encontrada com esses critérios.</p>
+        <div className="empty-state">
+          Nenhuma oferta encontrada com esses critérios.
+        </div>
       ) : (
         <>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px' }}>
+          <div className="deals-grid">
             {deals.map((deal) => (
               <GameCard
                 key={deal.dealID || deal.gameID}
@@ -129,23 +138,24 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Controles de Paginação (exibidos apenas na listagem de ofertas) */}
           {!searchTitle && (
-            <div style={{ marginTop: '30px', display: 'flex', gap: '15px', alignItems: 'center' }}>
+            <div className="pagination">
               <button
                 type="button"
+                className="btn btn--secondary"
                 disabled={filters.pageNumber === 0}
                 onClick={() => handlePageChange(filters.pageNumber - 1)}
-                style={{ padding: '8px 14px' }}
               >
                 ← Página Anterior
               </button>
-              <span>Página {filters.pageNumber + 1}</span>
+              <span className="pagination__label">
+                Página {filters.pageNumber + 1}
+              </span>
               <button
                 type="button"
+                className="btn btn--secondary"
                 disabled={deals.length < 60}
                 onClick={() => handlePageChange(filters.pageNumber + 1)}
-                style={{ padding: '8px 14px' }}
               >
                 Próxima Página →
               </button>
@@ -153,6 +163,6 @@ export default function Home() {
           )}
         </>
       )}
-    </div>
+    </section>
   );
 }
